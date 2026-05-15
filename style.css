@@ -1,0 +1,276 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #fce4ec 0%, #ffe0b2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Open Sans', sans-serif;
+    overflow-x: hidden; /* Changed from hidden to overflow-x to allow scrolling if content overflows vertically */
+    position: relative;
+}
+
+.emoji-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    opacity: 0.4; /* Slightly lowered for better readability */
+    pointer-events: none;
+}
+
+.emoji-background span {
+    font-size: 4rem; /* 6rem was slightly too intense on desktop */
+    color: rgba(0, 0, 0, 0.15); 
+    position: absolute;           
+    top: -10%;                    
+    animation-name: fall;          
+    animation-iteration-count: infinite; 
+    animation-timing-function: linear;
+}
+
+/* Zebra-style animation adjustments for realistic swaying */
+.emoji-background span:nth-child(even) {
+    animation-name: fallSwayLeft;
+}
+
+.emoji-background span:nth-child(1) { left: 5%; animation-duration: 8s; }
+.emoji-background span:nth-child(2) { left: 15%; animation-duration: 11s; }
+.emoji-background span:nth-child(3) { left: 25%; animation-duration: 9s; }
+.emoji-background span:nth-child(4) { left: 35%; animation-duration: 13s; }
+.emoji-background span:nth-child(5) { left: 45%; animation-duration: 7s; }
+.emoji-background span:nth-child(6) { left: 55%; animation-duration: 12s; }
+.emoji-background span:nth-child(7) { left: 65%; animation-duration: 10s; }
+.emoji-background span:nth-child(8) { left: 75%; animation-duration: 14s; }
+.emoji-background span:nth-child(9) { left: 85%; animation-duration: 8s; }
+.emoji-background span:nth-child(10) { left: 95%; animation-duration: 11s; }
+.emoji-background span:nth-child(11) { left: 10%; animation-duration: 13s; }
+.emoji-background span:nth-child(12) { left: 30%; animation-duration: 9s; }
+.emoji-background span:nth-child(13) { left: 50%; animation-duration: 12s; }
+.emoji-background span:nth-child(14) { left: 70%; animation-duration: 7s; }
+.emoji-background span:nth-child(15) { left: 90%; animation-duration: 14s; }
+.emoji-background span:nth-child(16) { left: 20%; animation-duration: 10s; }
+
+@keyframes fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(115vh) translateX(20px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fallSwayLeft {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(115vh) translateX(-20px) rotate(-360deg); opacity: 0; }
+}
+
+/* --- The Main Card --- */
+.card-container {
+    background: #ffffff;
+    padding: 3rem 2.5rem;
+    border-radius: 40px 15px 40px 15px; /* Smoothed harsh corners slightly */
+    box-shadow: 0 20px 40px rgba(255, 112, 67, 0.15);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    border: 3px solid #ffab91; 
+    -webkit-user-select: none;
+}
+
+/* --- Creative Typography --- */
+.title {
+    font-family: 'Fredoka One', cursive; 
+    color: #ff5722; 
+    font-size: 2.6rem;
+    margin-bottom: 0.4rem;
+    text-shadow: 2px 2px 0px #ffe0b2; 
+}
+
+.subtitle {
+    color: #8d6e63; 
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* --- Form Design --- */
+.input-wrapper {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.input-wrapper label {
+    font-weight: 600;
+    color: #5d4037;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    border-radius: 15px;
+    border: 2px solid #ffccbc;
+    outline: none;
+    transition: all 0.3s ease;
+    color: #3e2723;
+    background-color: #fffbf0; 
+}
+
+input[type="text"]::placeholder {
+    color: #bcaaa4;
+}
+
+input[type="text"]:focus {
+    border-color: #ff5722;
+    box-shadow: 0 0 12px rgba(255, 87, 34, 0.25);
+    background-color: #ffffff;
+}
+
+/* --- Button Structure Layout --- */
+.button-group {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 2.5rem;
+}
+
+.magic-button, .veto-button {
+    font-family: 'Fredoka One', cursive;
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 1.15rem;
+    border-radius: 16px; /* Sleeker, less "pill" shaped */
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+    user-select: none;
+}
+
+/* Magic Button - Bold Orange */
+.magic-button {
+    background: #ff5722;
+    color: white;
+    border: 3px solid #3e2723; /* Dark brown accent border */
+    box-shadow: 4px 4px 0px #3e2723; /* Flat crisp 2D shadow */
+}
+
+.magic-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #3e2723;
+}
+
+.magic-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px #3e2723;
+}
+
+/* Veto Button - Sleek Slate */
+.veto-button {
+    background: #f1f5f9;
+    color: #475569;
+    border: 3px solid #3e2723;
+    box-shadow: 4px 4px 0px #3e2723;
+}
+
+.veto-button:not(:disabled):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #3e2723;
+}
+
+.veto-button:not(:disabled):active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px #3e2723;
+}
+
+.veto-button:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    border-color: #cbd5e1;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* --- Result Area (Chalkboard) --- */
+.chalkboard-result {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #3e2723; 
+    border-radius: 18px;
+    padding: 20px;
+    border: 3px dashed #a1887f; 
+    position: relative;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.chalkboard-result::before {
+    content: '"';
+    position: absolute;
+    color: #a1887f;
+    font-size: 4rem;
+    font-family: serif;
+    opacity: 0.2;
+    left: 12px;
+    top: -5px;
+}
+
+.food {
+    color: #f5f5f5; /* Cleaner white chalk look for readable content */
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.6;
+    animation: elasticPop 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Highlight style for the food inside the dynamic JavaScript strings */
+.sp {
+    color: #ffe082; /* Warm pastel yellow chalk color for maximum pop and readability */
+    font-weight: 700;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+@keyframes elasticPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Balanced Mobile Layout --- */
+@media (max-width: 500px) {
+    .card-container {
+        padding: 2rem 1.25rem;
+        border-radius: 25px 12px 25px 12px;
+        height: 80vh;
+    }
+    .title { 
+        font-size: 1.5rem; 
+    }
+    .subtitle {
+        margin-bottom: 1.75rem;
+    }
+    .button-group {
+        flex-direction: column; /* Stack buttons vertically on small screens so text doesn't shrink */
+        gap: 16px;
+    }
+    .magic-button, .veto-button { 
+        font-size: 1.1rem; 
+        padding: 14px 20px; 
+        width: 100%;
+    }
+    .emoji-background span { 
+        font-size: 2.5rem; 
+    }
+}
